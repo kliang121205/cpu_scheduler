@@ -2,6 +2,7 @@
 #define FCFS_H
 
 #include "process.h"
+#include "gantt.h"
 
 /*
  * First Come First Serve (non-preemptive).
@@ -9,6 +10,6 @@
  * turnaround, waiting and response for every process.
  * Pass a CLONE, never the original input.
  */
-void fcfs(Process *p, int n);
+void fcfs(Process *p, int n, Timeline *tl);
 
 #endif

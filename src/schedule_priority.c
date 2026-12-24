@@ -1,4 +1,6 @@
 #include "schedule_priority.h"
+#include "gantt.h"
+#include "stdio.h"
 
 static int pick_priority(const Process *p, int n, int time)
 {
@@ -15,7 +17,7 @@ static int pick_priority(const Process *p, int n, int time)
     return best;
 }
 
-void priority(Process *p, int n)
+void priority(Process *p, int n, Timeline *tl)
 {
     reset_runtime(p, n);
 
@@ -36,6 +38,9 @@ void priority(Process *p, int n)
                 if (!p[j].finished && (next_arrival == -1 || p[j].arrival < next_arrival))
                     next_arrival = p[j].arrival;
             }
+            if (tl != NULL)
+                timeline_add(tl, -1, time, next_arrival); // record first
+                                                          // then move the clock
             time = next_arrival;
             continue;
         }
@@ -43,9 +48,12 @@ void priority(Process *p, int n)
         p[i].remaining--; // run one unit
         time++;
 
-        /* non-preemptive: run to the end */
+        /* Preemptive: update start time if not already set */
         if (p[i].start_time == -1)
             p[i].start_time = time - 1;
+
+        if (tl != NULL)
+            timeline_add(tl, p[i].pid, time - 1, time);
 
         if (p[i].remaining == 0)
         {

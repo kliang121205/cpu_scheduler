@@ -2,6 +2,7 @@
 #define SCHEDULE_RR_H
 
 #include "process.h"
+#include "gantt.h"
 
 /*
  * Round Robin (preemptive).
@@ -11,6 +12,6 @@
  * quantum must be at least 1.
  * Pass a CLONE, never the original input.
  */
-void rr(Process *p, int n, int quantum);
+void rr(Process *p, int n, int quantum, Timeline *tl);
 
 #endif

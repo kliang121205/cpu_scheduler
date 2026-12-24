@@ -2,6 +2,7 @@
 #define SCHEDULE_SJF_H
 
 #include "process.h"
+#include "gantt.h"
 
 /*
  * Shortest Job First (non-preemptive).
@@ -10,6 +11,6 @@
  * and response for every process.
  * Pass a CLONE, never the original input.
  */
-void sjf(Process *p, int n);
+void sjf(Process *p, int n, Timeline *tl);
 
 #endif

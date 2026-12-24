@@ -2,6 +2,7 @@
 #define SCHEDULE_PRIORITY_H
 
 #include "process.h"
+#include "gantt.h"
 
 /*
  * Priority scheduling.
@@ -16,6 +17,6 @@
 
 /* Preemptive: whenever a higher-priority process arrives, it takes the CPU
  * from the running one, which keeps its remaining time. */
-void priority(Process *p, int n);
+void priority(Process *p, int n, Timeline *tl);
 
 #endif
