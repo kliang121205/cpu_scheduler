@@ -5,3 +5,7 @@ old/
 bin/
 *.o
 .DS_Store
+old/
+bin/
+*.o
+.DS_Store
