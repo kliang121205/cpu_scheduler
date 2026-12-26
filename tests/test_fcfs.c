@@ -1,4 +1,4 @@
-/* Quick manual test for the array-based FCFS. Not the real main(). */
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

@@ -12,7 +12,7 @@ CORE = src/process.c src/gantt.c src/metrics.c src/compare.c \
        src/schedule_fcfs.c src/schedule_sjf.c src/schedule_priority.c \
        src/schedule_rr.c src/schedule_priority_rr.c
 
-TESTS    = fcfs sjf rr priority priority_rr
+TESTS    = fcfs sjf rr priority priority_rr compare metrics
 TESTBINS = $(addprefix bin/test_,$(TESTS))
 
 all: bin/sim

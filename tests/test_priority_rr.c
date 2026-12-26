@@ -1,19 +1,4 @@
-/*
- * Self-checking tests for priority scheduling with Round Robin among equal
- * priorities (priority_rr). Not the real main().
- *
- * Rules these tests assume (same as the header comment):
- *   - a HIGHER priority number means HIGHER priority
- *   - the CPU goes to the highest-priority ready process
- *   - processes with the same top priority take turns in quanta
- *   - decisions happen only at slice boundaries (end of a quantum, or when a
- *     process finishes), so a higher-priority arrival waits for the current
- *     slice to end
- *
- * Every test except the last also passes with a circular scan over the
- * array. The last one needs a real ready queue and only runs when you compile
- * with -DSTRICT_QUEUE_ORDER.
- */
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
