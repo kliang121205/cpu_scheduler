@@ -43,8 +43,12 @@ Metrics compute_metrics(const Process *p, int n)
     m.avg_response /= n;
     m.avg_turnaround /= n;
     m.total_time = max_completion - min_arrival;
-    m.cpu_utilization = (m.busy_time / m.total_time) * 100;
-    m.throughput = n / m.total_time;
+
+    if (m.total_time > 0)
+    {
+        m.cpu_utilization = (m.busy_time / m.total_time) * 100;
+        m.throughput = n / m.total_time;
+    }
 
     return m;
 }
