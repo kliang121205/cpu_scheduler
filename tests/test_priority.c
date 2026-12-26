@@ -1,12 +1,4 @@
-/*
- * Self-checking tests for preemptive priority scheduling (priority).
- * Not the real main().
- *
- * Convention used throughout: a HIGHER priority number means HIGHER priority.
- * Ties between equal priorities go to the process earlier in the array.
- * If you switch to "lower number = higher priority", flip the priorities in
- * the tests below (and update the header comment).
- */
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

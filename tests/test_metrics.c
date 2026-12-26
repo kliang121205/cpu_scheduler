@@ -24,7 +24,7 @@ int main(void)
     int n = 3;
 
     Process *p = clone_processes(in, n); /* never run on the original */
-    fcfs(p, n);                          /* fills in completion, waiting, ... */
+    fcfs(p, n, NULL);                    /* fills in completion, waiting, ... */
     Metrics m = compute_metrics(p, n);   /* summarize the finished run */
 
     printf("avg waiting %.2f | turnaround %.2f | response %.2f\n",

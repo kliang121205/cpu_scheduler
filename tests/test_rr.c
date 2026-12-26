@@ -1,11 +1,4 @@
-/*
- * Self-checking tests for the array-based Round Robin. Not the real main().
- *
- * Every test except the last follows standard Round Robin AND is also
- * produced by a circular scan over the array. The last test only passes with
- * a real ready queue (arrivals join in the order they arrive). It is skipped
- * unless you compile with -DSTRICT_QUEUE_ORDER.
- */
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
