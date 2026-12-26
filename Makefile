@@ -1,18 +1,30 @@
-# Builds one executable per scheduling algorithm.
-# Each schedule_*.c defines add() and schedule(), so they cannot be
-# linked into the same program yet. That is why there is one binary each.
+# CPU scheduling simulator.
+#   make          builds bin/sim
+#   make test     builds and runs every test in tests/
+#   make clean    removes bin/
 
 CC      = gcc
-CFLAGS  = -Wall -Wextra -g -Iinclude
-COMMON  = src/cpu.c src/list.c src/driver.c
+CFLAGS  = -Wall -Wextra -g -fsanitize=address,undefined -Iinclude
+LDLIBS  = -lm
 
-ALGOS   = fcfs sjf priority rr priority_rr
-BINS    = $(addprefix bin/,$(ALGOS))
+# everything except main.c and input.c (shared by the program and the tests)
+CORE = src/process.c src/gantt.c src/metrics.c src/compare.c \
+       src/schedule_fcfs.c src/schedule_sjf.c src/schedule_priority.c \
+       src/schedule_rr.c src/schedule_priority_rr.c
 
-all: $(BINS)
+TESTS    = fcfs sjf rr priority priority_rr
+TESTBINS = $(addprefix bin/test_,$(TESTS))
 
-bin/%: src/schedule_%.c $(COMMON) include/*.h | bin
-	$(CC) $(CFLAGS) $< $(COMMON) -o $@
+all: bin/sim
+
+bin/sim: src/main.c src/input.c $(CORE) include/*.h | bin
+	$(CC) $(CFLAGS) src/main.c src/input.c $(CORE) -o $@ $(LDLIBS)
+
+bin/test_%: tests/test_%.c $(CORE) include/*.h | bin
+	$(CC) $(CFLAGS) $< $(CORE) -o $@ $(LDLIBS)
+
+test: $(TESTBINS)
+	@for t in $(TESTBINS); do echo "=== $$t"; ./$$t || exit 1; done
 
 bin:
 	mkdir -p bin
@@ -20,4 +32,4 @@ bin:
 clean:
 	rm -rf bin
 
-.PHONY: all clean
+.PHONY: all test clean
